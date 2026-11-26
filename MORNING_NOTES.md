@@ -80,6 +80,6 @@ A good first patch is a screenshot comparison for `immogo_home` between `designs
 ## Working state
 
 - Branch: `immogo-design-pages`
-- Last code commit: `Add-native-design-screens`
+- Last code commit: `Harden-icon-fallbacks`
 - Base extraction commit: `Extract-ImmoGo-design-screens`
 - This note: committed on the same branch.
