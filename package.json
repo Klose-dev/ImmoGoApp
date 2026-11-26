@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "parse5": "^8.1.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
