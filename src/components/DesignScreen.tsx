@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { demoProperties, propertyImages } from '../services/demoData';
+import { demoProperties } from '../services/demoData';
 import { readJson, writeJson } from '../services/storage';
 import { t } from '../locales';
 

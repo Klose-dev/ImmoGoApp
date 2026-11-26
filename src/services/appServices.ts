@@ -1,4 +1,4 @@
-import { demoProperties, Property } from './demoData';
+import { demoProperties } from './demoData';
 import { readJson, writeJson } from './storage';
 
 export type Filters = { city?: string; type?: string; maxPrice?: number; beds?: number };

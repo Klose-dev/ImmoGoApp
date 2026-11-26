@@ -18,7 +18,8 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import DesignScreen from './src/components/DesignScreen';
+import NativeDesignScreen from './src/components/NativeDesignScreen';
+import { designedRouteNames, findDesignScreen } from './src/generated/designManifest';
 import { demoProperties, propertyImages } from './src/services/demoData';
 import { readJson, writeJson, resetDemoData } from './src/services/storage';
 import { setLanguage as setLocaleLanguage, t } from './src/locales';
@@ -685,39 +686,7 @@ function SearchAlerts({ navigation }: any) {
   return <SafeAreaView style={styles.page}><Header navigation={navigation} title="Alertes de recherche" /><View style={{ padding: 20 }}><Text style={styles.sectionTitle}>Vos alertes</Text><Pressable onPress={toggle} style={styles.choiceCard}><Ionicons name="notifications-outline" size={22} color={C.primary} /><Text style={styles.choiceText}>Nouveaux logements à Douala</Text><Ionicons name={enabled ? 'notifications' : 'notifications-off'} size={24} color={enabled ? C.primary : C.text} /></Pressable><Text style={[styles.heroSub, { textAlign: 'left', marginTop: 10 }]}>Les notifications sont simulées localement. État : {enabled ? 'activé' : 'désactivé'}.</Text><View style={{ marginTop: 20 }}><PrimaryButton label="Modifier les critères" onPress={() => navigation.navigate('SearchFilters')} /></View></View></SafeAreaView>;
 }
 
-const designedRoutes = [
-  '01_splash_screen_neumorphic','01_02_splash_welcome','02_onboarding_1_trouvez_votre_logement',
-  '02_welcome_screen_neumorphic','03_login_screen_neumorphic','03_onboarding_2_paiements_services',
-  '03_05_authentication_otp','04_onboarding_3_radar_mise_en_relation','04_role_selection',
-  '04_role_selection_neumorphic','05_language_and_city_selection','05_otp_verification',
-  '05_otp_verification_neumorphic','06_reset_password','06_reset_password_neumorphic','10_profile_setup',
-  '13_14_radar_request_search','16_chat_agent_messaging','17_agent_profile','18_favorites_and_saved_searches',
-  '19_search_alerts','19_search_alerts_neumorphic','20_radar_request_form','21_radar_live_matching',
-  '22_agent_matches','22_agent_matches_neumorphic','22_23_moving_live_tracking','23_chat_list',
-  '24_chat_conversation','25_book_a_visit','26_my_visits','27_landlord_care_immogo_care',
-  '27_payment_summary','27_payment_summary_neumorphic','28_choose_payment_method','28_choose_payment_method_neumorphic',
-  '29_agent_dashboard','29_payment_pin_confirmation','29_payment_pin_confirmation_neumorphic',
-  '30_add_listing_identity_verification','30_payment_success_receipt','30_payment_success_receipt_neumorphic',
-  '31_transaction_history','31_transaction_history_neumorphic','32_report_a_listing','32_report_a_listing_neumorphic',
-  '33_verification_center','33_verification_center_neumorphic','34_biometric_face_verification','34_biometric_face_verification_neumorphic',
-  '35_neighborhood_price_index','35_neighborhood_price_index_neumorphic','36_move_estimate','36_move_estimate_neumorphic',
-  '37_move_team_matching','37_move_team_matching_neumorphic','38_move_live_tracking','38_move_live_tracking_neumorphic',
-  '39_move_history_and_rating','39_move_history_and_rating_neumorphic','40_services_marketplace','40_services_marketplace_neumorphic',
-  '41_service_request','41_service_request_neumorphic','42_provider_profile','42_provider_profile_neumorphic',
-  '43_my_service_bookings','43_my_service_bookings_neumorphic','44_immogo_care','44_immogo_care_neumorphic',
-  '45_insurance_offers','45_insurance_offers_neumorphic','46_financing_application','46_financing_application_neumorphic',
-  '47_agent_dashboard','47_agent_dashboard_neumorphic','48_add_edit_listing','48_add_edit_listing_neumorphic',
-  '49_my_listings','49_my_listings_neumorphic','50_leads_inbox','50_leads_inbox_neumorphic',
-  '51_subscription_plans','51_subscription_plans_neumorphic','52_earnings_commissions','52_earnings_commissions_neumorphic',
-  '53_provider_dashboard','53_provider_dashboard_neumorphic','54_job_request_details','54_job_request_details_neumorphic',
-  '55_notifications','56_profile_settings','57_payment_methods','58_help_center','59_contact_support',
-  '60_terms_privacy','61_referral_loyalty','62_educational_content','70_no_connection_offline_state_neumorphic',
-  '71_mobile_money_gateway_timeout_neumorphic','72_empty_search_results_suggestions_neumorphic',
-  '73_scheduled_maintenance_notice_neumorphic','74_document_verification_pending_neumorphic',
-  'immogo','immogo_home','immogo_home_aline','immogo_map_search','immogo_profile','immogo_search_listings',
-  'immogo_search_results','immogo_services_bookings','immogo_splash_loading','immogo_splash_to_welcome_shimmer_haptic_audio',
-  'immogo_splash_to_welcome_transition','photo_gallery_viewer','property_details','search_filters'
-];
+const designedRoutes = designedRouteNames;
 
 export default function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -811,23 +780,10 @@ export default function App() {
             <Stack.Screen
               key={routeName}
               name={routeName as never}
-              children={props => (
-                routeName === '05_language_and_city_selection'
-                  ? <LanguageCity {...props} />
-                  : routeName === '25_book_a_visit'
-                  ? <BookVisit {...props} />
-                  : routeName === '26_my_visits'
-                    ? <Visits {...props} />
-                    : routeName === '18_favorites_and_saved_searches'
-                      ? <Favorites {...props} />
-                      : <DesignScreen
-                  {...props}
-                  route={{ ...props.route, params: { title: routeName.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) } }}
-                  onSetLanguage={(language: 'en' | 'fr') => localSetLanguage(language)}
-                  onLogout={localLogout}
-                  onResetDemo={localResetDemo}
-                />
-              )}
+              children={props => {
+                const screen = findDesignScreen(routeName);
+                return screen ? <NativeDesignScreen screen={screen} navigation={props.navigation} /> : null;
+              }}
             />
           ))}
         </Stack.Navigator>
