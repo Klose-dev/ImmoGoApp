@@ -47,6 +47,7 @@ No test runner exists in `package.json`, so no separate `npm test` was run. No p
 6. **Project router instruction mismatch.** `AGENTS.md` says to use Expo Router, while the existing app already uses React Navigation. To keep this page-generation change small and avoid an unrelated risky migration, generated routes were added to the existing `NavigationContainer`. A separate Expo Router migration is a sensible follow-up.
 7. **Pre-existing dependency audit findings.** Expo reports **3 moderate** npm audit findings. `npx expo-doctor` passes; no forced `npm audit fix`, which can change dependencies in breaking ways, was run.
 8. **`immogo` is not a page.** It has no `screen.png` or `code.html`; only `DESIGN.md`.
+9. **SDK-version cleanup is blocked by npm/network behavior.** A current `expo-doctor@1.21.9` reports `expo@58.0.26` vs expected `~58.1.0` and `expo-image@58.0.18` vs expected `~58.0.19`. `npx expo install --fix`, including `--no-audit --no-fund --ignore-scripts`, hangs in `npm install`. A partial edit was reverted; package files match the committed working state. Typecheck, lint, and Android export still pass. Try again when npm registry access is reliable.
 
 ## Decisions and why
 
