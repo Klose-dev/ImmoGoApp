@@ -1074,8 +1074,9 @@ function styleFor(node: DesignNode): Record<string, unknown> {
 function iconName(icon: string): string {
   const normalized = icon.toLowerCase().replace(/_/g, '-').replace(/-outlined$/, '-outline').replace(/-sharp$/, '');
   const alias = ICON_ALIASES[icon] ?? ICON_ALIASES[normalized] ?? ICON_ALIASES[icon.replace(/-/g, '_')];
-  if (alias) return alias;
-  // Unknown Material Symbols must not render RN's broken-image glyph.
+  const glyphMap = Ionicons.glyphMap as Record<string, unknown>;
+  if (alias && Object.prototype.hasOwnProperty.call(glyphMap, alias)) return alias;
+  // Unknown Material Symbols and unsupported aliases must not render a broken glyph.
   return 'ellipse-outline';
 }
 
